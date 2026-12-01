@@ -1,0 +1,17 @@
+/*
+Theme Name: Europe Within
+Version: 1.3
+Description: Minimal conference website with video introduction.
+*/
+*{box-sizing:border-box}html,body{margin:0;background:#000;color:#fff;font:12pt 'Times New Roman',Times,serif}a{color:inherit} .site{max-width:1280px;margin:auto;padding:0 24px 48px}.masthead img{display:block;width:100%;height:auto}.layout{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:32px;align-items:start}.menu{display:flex;flex-direction:column;gap:8px}.menu a{text-decoration:none;white-space:nowrap;font-weight:normal}.menu a[aria-current=page]{font-weight:bold}main{min-width:0;overflow-wrap:break-word;line-height:1.45}main h1,main h2,main h3{font-size:12pt;font-weight:bold}main p:first-child{margin-top:0}main img{max-width:100%;height:auto}button{font:inherit;color:inherit;background:#000;border:0;cursor:pointer}a:focus-visible,button:focus-visible{outline:1px solid white;outline-offset:4px}#intro{position:fixed;inset:0;background:#000;z-index:9999;display:grid;place-items:center}#intro[hidden]{display:none}#intro video{width:100%;height:100%;object-fit:contain}#skip{position:absolute;bottom:24px;right:24px;padding:8px 12px}body.intro-active{overflow:hidden}@media(max-width:600px){.site{padding:0 12px 30px}.layout{gap:16px}} 
+
+/* Align navigation with the visible left edge of the logo in the 1280px header. */
+.layout{margin-left:8.046875%;margin-top:calc(-16.40625% + 24px);position:relative}.menu a{text-transform:lowercase}
+
+/* Align menu with logo center and content with title left edge. */
+.layout{margin-left:19.921875%;grid-template-columns:17.463414634% minmax(0,1fr);gap:0}.menu{width:max-content}
+@media(max-width:600px){.layout{grid-template-columns:max-content minmax(0,1fr);gap:16px;margin-left:19.921875%}}
+
+.menu{font-size:20pt}.menu a{cursor:pointer}main{font-size:16pt}main h1,main h2,main h3{font-size:16pt}main a[href]{cursor:pointer}main a[href]:hover,main a[href]:focus-visible{text-decoration:underline}main iframe,main video{max-width:100%}main table{display:block;max-width:100%;overflow-x:auto}#skip{bottom:max(24px,env(safe-area-inset-bottom));right:max(24px,env(safe-area-inset-right))}
+@media(max-width:1050px){.layout{margin-left:8%;grid-template-columns:max-content minmax(0,1fr);gap:24px}}
+@media(max-width:700px){.site{padding:0 16px 32px}.layout{margin:0;grid-template-columns:minmax(0,1fr);gap:28px}.menu{width:100%;gap:0}.menu a{display:block;min-height:44px;padding:5px 0}.masthead{margin-bottom:0}main{min-width:0}#skip{bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right))}}
