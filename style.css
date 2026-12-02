@@ -11,3 +11,14 @@ button{font:inherit;color:inherit;background:#000;border:0;cursor:pointer}a:focu
 @media(max-width:1050px) and (min-width:701px){.menu{font-size:clamp(12pt,1.9vw,20pt)}}
 @media(max-width:700px){.site{padding:0 16px 32px}.layout{margin:0;grid-template-columns:minmax(0,1fr);gap:28px}.menu{width:100%;gap:0}.menu a{display:block;min-height:44px;padding:5px 0}.masthead{margin-bottom:-12%}#skip{bottom:12px;right:12px}}
 html{scrollbar-gutter:stable}body.intro-active .layout{visibility:hidden}
+
+/* Desktop: fixed header and navigation, independently scrolling content. */
+@media (min-width:701px) and (min-height:500px){
+  html{overflow:hidden}
+  body{height:100vh;height:100dvh;overflow:hidden}
+  .site{height:100%;display:flex;flex-direction:column;padding-bottom:24px}
+  .masthead{flex:none}
+  .layout{flex:1 1 0;min-height:0;align-items:stretch}
+  .menu{align-self:start}
+  main{min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#555 #000;padding-right:12px;padding-bottom:24px}
+}
