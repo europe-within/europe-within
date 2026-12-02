@@ -1,7 +1,7 @@
 ---
 layout: default
 title: partners
-permalink: /partners/
+permalink: /partners.html
 ---
 
 <div style="display:grid;gap:26px;">
