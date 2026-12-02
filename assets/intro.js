@@ -12,7 +12,7 @@ function position(progress){
  const a=start.map((v,i)=>v+(end[i]-v)*t);
  ['left','top','width','height'].forEach((k,i)=>video.style[k]=a[i]+'px');
 }
-function frame(){if(done)return;const duration=video.duration;position(Number.isFinite(duration)?Math.max(0,Math.min(1,(video.currentTime-duration+2)/2)):0);raf=requestAnimationFrame(frame)}
+ function frame(){if(done)return;const duration=video.duration;const p=Number.isFinite(duration)?Math.max(0,Math.min(1,(video.currentTime-duration+2.2)/0.5)):0;position(p);if(p>=1){finish();return}raf=requestAnimationFrame(frame)}
 function finish(){if(done)return;done=true;clearTimeout(timer);cancelAnimationFrame(raf);position(1);video.pause();intro.hidden=true;site.inert=false;document.body.classList.remove('intro-active');try{sessionStorage.setItem('ew-intro-seen','1')}catch(e){}}
 intro.hidden=false;site.inert=true;document.body.classList.add('intro-active');skip.focus({preventScroll:true});skip.addEventListener('click',finish);video.addEventListener('ended',finish);video.addEventListener('error',finish);document.addEventListener('keydown',e=>{if(e.key==='Escape')finish()});video.src=video.dataset.src;video.muted=true;position(0);raf=requestAnimationFrame(frame);timer=setTimeout(finish,30000);video.play().catch(finish);
 })();
